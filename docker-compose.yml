@@ -1,0 +1,30 @@
+services:
+  product-db:
+    image: postgres
+    container_name: product-db
+    #    ports:
+    #      - "5432:5432"
+    environment:
+      POSTGRES_DB: product-db
+      POSTGRES_USER: bhargav
+      POSTGRES_PASSWORD: password
+    volumes:
+      - product-db-data:/var/lib/postgresql
+    networks:
+      - myNetwork
+
+  product-service:
+    image: bhargav2856/docker
+    container_name: docker
+    ports:
+      - "8080:8080"
+    networks:
+      - myNetwork
+    depends_on:
+      - product-db
+
+volumes:
+  product-db-data:
+
+networks:
+  myNetwork:

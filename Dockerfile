@@ -1,7 +1,15 @@
-FROM maven:3.9.9-eclipse-temurin-23
+FROM maven:3.9.4-eclipse-temurin-21-alpine
 
 WORKDIR /app
 
-COPY ./target/docker-0.0.1-SNAPSHOT.jar .
+#COPY ./target/docker-0.0.1-SNAPSHOT.jar .
+#
+#CMD ["java","-jar","docker-0.0.1-SNAPSHOT.jar"]
 
-CMD ["java","-jar","docker-0.0.1-SNAPSHOT.jar"]
+COPY .mvn/ .mvn
+COPY mvnw pom.xml ./
+RUN ./mvnw dependency:go-offline
+
+COPY src ./src
+
+CMD ["./mvnw", "spring-boot:run"]
